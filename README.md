@@ -5,6 +5,7 @@ Thomas's coding skills for Claude Code and Codex. Both agents read the same `SKI
 | Skill                                                | Use                                                                                    |
 | ---------------------------------------------------- | -------------------------------------------------------------------------------------- |
 | [code-quality](skills/code-quality/SKILL.md)         | Language-independent rules: names, function size, comments, abstraction, errors, tests |
+| [python-style](skills/python-style/SKILL.md)         | Python style and Google-style docstrings                                              |
 | [typescript-style](skills/typescript-style/SKILL.md) | TypeScript and JavaScript layout, JSDoc and lint/editor configuration                  |
 
 Project rules stay in each repository's `AGENTS.md`; these skills hold what applies everywhere. A repository's
