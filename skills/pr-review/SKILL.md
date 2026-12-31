@@ -37,6 +37,9 @@ later change until the next answer arrives.
 - A delay with a short, known end can be the right design. An access token that expires in five minutes does not need a
   database lookup on every request to catch the rare revoked one: the expiry already limits the harm, and the lookup
   slows down everyone.
+- That covers reads, and updates to the person's own data. An update that touches more than their own state, such as
+  shared records, other people's access or money, must check that the token and the person's access still hold when it
+  is saved.
 - The same delay does block for secrets that are long-lived or worth a lot, such as API keys, refresh tokens and signing
   keys. Nothing else ends their access, so revoking one must take effect at once.
 
