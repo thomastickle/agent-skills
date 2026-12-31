@@ -35,11 +35,10 @@ instead of silently picking one. Apply the rules to code you write or change; do
 
 ## Comments
 
-- Inline comments are rare and one line: only for what no name can carry, such as a deliberate quirk or the reason for
-  a workaround. Never restate what the next line does.
-- Documentation comments on declarations describe the caller's contract: purpose, inputs, result and failures. The
-  language skill sets the exact form.
-- Say why a non-obvious choice was made in a short clause, not a paragraph.
+- Let function, parameter and variable names explain internal work. Add a short comment only for a non-obvious reason
+  or constraint the names and types cannot express, such as the reason for a workaround.
+- Document externally used functions and methods for their callers. Explain purpose, constraints, results and failures
+  that callers need to know. The language skill sets the exact form.
 
 ## Errors
 
