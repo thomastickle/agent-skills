@@ -33,7 +33,8 @@ later change until the next answer arrives.
 
 - Split-second timing blocks where the result is lasting and costly: payments, orders, stock, bookings, or a save that
   overwrites or repeats another.
-- Elsewhere, a number, label or list that is right again after reopening or reloading is not a defect.
+- Elsewhere, a number, label or list that was right when it loaded, and is right again after reopening, is not a
+  defect. A wrong answer from the server still is.
 - A delay with a short, known end can be the right design. An access token that expires in five minutes does not need a
   database lookup on every request to catch the rare revoked one: the expiry already limits the harm, and the lookup
   slows down everyone.
