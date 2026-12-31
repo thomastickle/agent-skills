@@ -35,15 +35,12 @@ example it still runs Prettier), follow the project and point out the difference
 
 ## Documentation
 
-- Every exported function, method and class gets a JSDoc block with:
-  - a summary line;
-  - a `@param` for each parameter saying what it holds, with an example of the format when it is not obvious
-    (`"<length>x<width>x<height>", e.g. "2x3x4"`);
-  - `@returns` with its meaning and units;
-  - `@throws` for each failure a caller should know about.
-- Non-exported functions get at least a summary line, plus tags where they help. Do not split code into extra small
-  functions just to have more to document.
-- Always use the multi-line form, even for one sentence. Never the one-line `/** ... */` form:
+- Leave one blank JSDoc line between the description and the first tag, such as `@param`, `@returns` or `@throws`.
+- Give caller-facing functions and methods a JSDoc summary. Add tags to explain details the names and types cannot
+  convey, such as parameter constraints or sentinel values, result meaning or units, and failures callers must handle.
+- An exported class gets a summary of its role. Internal functions and methods rely on descriptive names and types.
+  Use a short comment for a non-obvious reason or constraint.
+- Use the multi-line form for JSDoc, even for one sentence:
 
   ```ts
   /**
