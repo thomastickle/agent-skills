@@ -37,9 +37,14 @@ later change until the next answer arrives.
 - A delay with a short, known end can be the right design. An access token that expires in five minutes does not need a
   database lookup on every request to catch the rare revoked one: the expiry already limits the harm, and the lookup
   slows down everyone.
-- That covers reads, and updates to the person's own data. An update that touches more than their own state, such as
-  shared records, other people's access or money, must check that the token and the person's access still hold when it
-  is saved.
+- That covers ordinary reads, and ordinary updates to the person's own data. Check that the token and the person's
+  access still hold at that moment for:
+  - an update that touches more than their own state, such as shared records, other people's access or money;
+  - a change that could take over or destroy the account, such as its password, email address or deletion;
+  - a read that cannot be taken back and would really hurt someone, such as medical records or a bulk export.
+- An expired token is always refused. That needs no lookup, because the token carries its own expiry. Only a revoked one
+  does.
+- A stale screen is harmless until someone saves from it. The save must notice that the data changed underneath.
 - The same delay does block for secrets that are long-lived or worth a lot, such as API keys, refresh tokens and signing
   keys. Nothing else ends their access, so revoking one must take effect at once.
 
