@@ -19,7 +19,7 @@ recipe app do not deserve the same worries. When the project does not say, state
 A finding blocks only when someone could realistically hit it and it would matter:
 
 - saved data is lost, wrong or duplicated;
-- someone keeps access to something they should not have;
+- someone gets access they should never have had, or keeps it with no short, known end;
 - a stated requirement is not met;
 - a person cannot finish what they came to do;
 - money, an order or another commitment comes out wrong.
@@ -34,6 +34,13 @@ later change until the next answer arrives.
 - Split-second timing blocks where the result is lasting and costly: payments, orders, stock, bookings, or a save that
   overwrites or repeats another.
 - Elsewhere, a number, label or list that is right again after reopening or reloading is not a defect.
+- A delay with a short, known end can be the right design. An access token that expires in five minutes does not need a
+  database lookup on every request to catch the rare revoked one: the expiry already limits the harm, and the lookup
+  slows down everyone.
+- The same delay does block for secrets that are long-lived or worth a lot, such as API keys, refresh tokens and signing
+  keys. Nothing else ends their access, so revoking one must take effect at once.
+
+Ask how long the wrong state lasts, what it can cost in that time, and what preventing it costs every other request.
 
 ## What does not block
 
